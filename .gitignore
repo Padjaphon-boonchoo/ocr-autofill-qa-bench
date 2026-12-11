@@ -1,0 +1,21 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv/
+
+# Project & sensitive QA artifacts (never commit real test dumps)
+.DS_Store
+.ruff_cache/
+.pytest_cache/
+.streamlit/secrets.toml
+.env
+data/runs/
+data/real_cases/
+*.png
+!docs/*.png
