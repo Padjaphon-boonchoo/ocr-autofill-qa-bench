@@ -1,0 +1,142 @@
+[
+  {
+    "case_id": "GOV-001",
+    "fields": {
+      "national_id": "9218196001331",
+      "title_prefix": "นาง",
+      "full_name": "สมชาย ศรีสุวรรณ",
+      "birth_date": "01/12/2533",
+      "address_line": "99/12 ถนนพระราม 9",
+      "district": "ห้วยขวาง",
+      "province": "กรุงเทพมหานคร",
+      "postal_code": "10310",
+      "phone": "0894744854"
+    }
+  },
+  {
+    "case_id": "GOV-002",
+    "fields": {
+      "national_id": "๙๗๙๔๐๒๖๕๔๒๓๕๙",
+      "title_prefix": "นาย",
+      "full_name": "กัญญา ประสิทธิ์ผล",
+      "birth_date": "23/11/2547",
+      "address_line": "45 หมู่ 4 ตำบลสุเทพ",
+      "district": "เมืองเชียงใหม่",
+      "province": "เชียงใหม่",
+      "postal_code": "50200",
+      "phone": "0644698379"
+    }
+  },
+  {
+    "case_id": "GOV-003",
+    "fields": {
+      "national_id": "9781618495931",
+      "title_prefix": "นาง",
+      "full_name": "กัญญา ใจดี",
+      "birth_date": "12/06/2544",
+      "address_line": "99/12 ถนนพระราม 9",
+      "district": "ห้วยขวาง",
+      "province": "กรุงเทพมหานคร",
+      "postal_code": "10310",
+      "phone": "0921728977"
+    }
+  },
+  {
+    "case_id": "GOV-004",
+    "fields": {
+      "national_id": "9647525534193",
+      "title_prefix": "นาง",
+      "full_name": "ณัฐพงษ์ ศรีสุวรรณ",
+      "birth_date": "25/05/2527",
+      "address_line": "45 หมู่ 4 ตำบลสุเทพ",
+      "district": "เชียงใหม่",
+      "province": "เมืองเชียงใหม่",
+      "postal_code": "50200",
+      "phone": "0892694522"
+    }
+  },
+  {
+    "case_id": "GOV-005",
+    "fields": {
+      "national_id": "9503056413957",
+      "title_prefix": "นาย",
+      "full_name": "อรทัย ประสิทธิ์ผล",
+      "birth_date": "06/08/2537",
+      "address_line": "45 หมู่ 4 ตำบลสุเทพ",
+      "district": "เมืองเชียงใหม่",
+      "province": "เชียงใหม่",
+      "postal_code": "50200",
+      "phone": "0924684531"
+    }
+  },
+  {
+    "case_id": "GOV-006",
+    "fields": {
+      "national_id": "9969653287104",
+      "title_prefix": "นาย",
+      "full_name": "ณฐพงษ์ เจริญกิจ",
+      "birth_date": "05/05/2529",
+      "address_line": "88 ถนนมิตรภาพ",
+      "district": "เมืองขอนแก่น",
+      "province": "ขอนแก่น",
+      "postal_code": "40000",
+      "phone": "0895408072"
+    }
+  },
+  {
+    "case_id": "GOV-007",
+    "fields": {
+      "national_id": "9697848018456",
+      "title_prefix": "นาย",
+      "full_name": "ธนกร ประสิทธิ์ผล",
+      "birth_date": "26/11/2538",
+      "address_line": "45 หมู่ 4 ตำบลสุเทพ",
+      "district": "เมืองเชียงใหม่",
+      "province": "เชียงใหม่",
+      "postal_code": "50200",
+      "phone": "0817455324"
+    }
+  },
+  {
+    "case_id": "GOV-008",
+    "fields": {
+      "national_id": "9281489325281",
+      "title_prefix": "นาง",
+      "full_name": "สมชาย ศรีสุวรรณ",
+      "birth_date": "15/01/2548",
+      "address_line": "45 หมู่ 4 ตำบลสุเทพ",
+      "district": "เมืองเชียงใหม่",
+      "province": "เชียงใหม่",
+      "postal_code": "5020",
+      "phone": "0929398441"
+    }
+  },
+  {
+    "case_id": "GOV-009",
+    "fields": {
+      "national_id": "9303911718226",
+      "title_prefix": "นาง",
+      "full_name": "อรทัย ศรีสุวรรณ",
+      "birth_date": "16/01/2528",
+      "address_line": "128/7 ถนนเทพกระษัตรี",
+      "district": "ถลาง",
+      "province": "ภูเก็ต",
+      "postal_code": "83110",
+      "phone": ""
+    }
+  },
+  {
+    "case_id": "GOV-010",
+    "fields": {
+      "national_id": "9834657871338",
+      "title_prefix": "นาย",
+      "full_name": "สุภาวดี ใจดี",
+      "birth_date": "09/09/2544",
+      "address_line": "45 หมู่ 4 ตำบลสุเทพ",
+      "district": "เมืองเชียงใหม่",
+      "province": "เชียงใหม่",
+      "postal_code": "50200",
+      "phone": "0644553384"
+    }
+  }
+]

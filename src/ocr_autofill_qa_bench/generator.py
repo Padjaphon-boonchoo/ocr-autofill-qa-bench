@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import random
+import zlib
 from dataclasses import asdict, dataclass
 from io import BytesIO
 from pathlib import Path
 from typing import Literal
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+SYNTHETIC_ID_PREFIX = 9
 
 ScanPreset = Literal["clean", "skewed_scan", "low_dpi_blur", "shadow_watermark", "noisy_fax"]
 
@@ -42,9 +45,12 @@ class SyntheticFormCase:
 
 
 def _make_valid_thai_id(rng: random.Random) -> str:
-    """Generate a synthetic 13-digit Thai ID satisfying the MOD-11 checksum."""
-    first = rng.randint(1, 8)
-    digits = [first] + [rng.randint(0, 9) for _ in range(11)]
+    """Generate a synthetic 13-digit Thai ID satisfying the MOD-11 checksum.
+
+    The leading digit is always 9, outside the 1-8 person-type categories used for real citizens,
+    so a generated fixture can never be a real person's ID.
+    """
+    digits = [SYNTHETIC_ID_PREFIX] + [rng.randint(0, 9) for _ in range(11)]
     weighted = sum(digits[i] * (13 - i) for i in range(12))
     check = (11 - (weighted % 11)) % 10
     return "".join(str(d) for d in [*digits, check])
@@ -115,7 +121,8 @@ def render_form_image(case: SyntheticFormCase) -> Image.Image:
     elif case.preset == "low_dpi_blur":
         img = img.filter(ImageFilter.GaussianBlur(radius=1.1))
     elif case.preset == "noisy_fax":
-        rng = random.Random(hash(case.case_id) & 0xFFFF)
+        # zlib.crc32 is stable across processes (unlike hash(), which is salted per interpreter run)
+        rng = random.Random(zlib.crc32(case.case_id.encode("utf-8")))
         pixels = img.load()
         if pixels is not None:
             for _ in range(2500):
@@ -139,7 +146,12 @@ def simulate_team_ocr_autofill(
     *,
     build_version: Literal["v1.0", "v1.1"],
 ) -> list[dict[str, object]]:
-    """Simulate realistic Thai OCR + Autofill bugs across two software builds for demo/testing."""
+    """Inject hand-coded Thai OCR + Autofill bugs into ground truth to fake two software builds.
+
+    This is NOT an OCR engine: no image is read. It copies the ground truth and applies a fixed,
+    deterministic set of failure modes so the evaluator and regression gate can be demonstrated.
+    Real OCR output should be evaluated via ``qa-bench evaluate --pred <predictions.json>``.
+    """
     predictions: list[dict[str, object]] = []
     thai_digits = str.maketrans("0123456789", "๐๑๒๓๔๕๖๗๘๙")
 

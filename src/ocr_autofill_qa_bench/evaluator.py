@@ -14,6 +14,44 @@ from ocr_autofill_qa_bench.metrics import (
 )
 
 
+class RecordSchemaError(ValueError):
+    """Raised when a ground-truth or predictions JSON payload does not match the expected schema."""
+
+
+def validate_records(records: Any, *, label: str = "predictions") -> list[dict[str, Any]]:
+    """Validate a ground-truth/predictions payload and return it as a list of records.
+
+    Expected schema (same for ground truth and predictions)::
+
+        [{"case_id": "GOV-001", "fields": {"national_id": "...", "full_name": "...", ...}}, ...]
+
+    ``case_id`` must be a non-empty string, unique per file; ``fields`` maps field names to
+    string values (``null`` is allowed and treated as an empty/missing value).
+    """
+    if not isinstance(records, list):
+        raise RecordSchemaError(f"{label}: expected a JSON array of records, got {type(records).__name__}")
+    seen: set[str] = set()
+    for idx, rec in enumerate(records):
+        where = f"{label}[{idx}]"
+        if not isinstance(rec, dict):
+            raise RecordSchemaError(f"{where}: expected an object, got {type(rec).__name__}")
+        case_id = rec.get("case_id")
+        if not isinstance(case_id, str) or not case_id:
+            raise RecordSchemaError(f"{where}: 'case_id' must be a non-empty string")
+        if case_id in seen:
+            raise RecordSchemaError(f"{where}: duplicate case_id {case_id!r}")
+        seen.add(case_id)
+        fields = rec.get("fields")
+        if not isinstance(fields, dict):
+            raise RecordSchemaError(f"{where} ({case_id}): 'fields' must be an object of field_name -> string")
+        for name, value in fields.items():
+            if value is not None and not isinstance(value, str):
+                raise RecordSchemaError(
+                    f"{where} ({case_id}): field {name!r} must be a string or null, got {type(value).__name__}"
+                )
+    return records
+
+
 @dataclass(frozen=True)
 class FieldEvaluation:
     """Evaluation result for a single form field in one test case."""

@@ -8,7 +8,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from ocr_autofill_qa_bench.evaluator import compare_builds, evaluate_predictions
+from ocr_autofill_qa_bench.evaluator import RecordSchemaError, compare_builds, evaluate_predictions, validate_records
 from ocr_autofill_qa_bench.generator import (
     ScanPreset,
     cases_to_dicts,
@@ -20,6 +20,10 @@ from ocr_autofill_qa_bench.generator import (
 st.set_page_config(page_title="OCR & Autofill QA Bench", layout="wide")
 st.title("Thai OCR & Autofill QA Regression Bench")
 st.caption("Synthetic Thai Gov-Form Generator, Thai-Aware Field & CER Evaluator, and Build-to-Build Regression Diff")
+st.info(
+    "Builds v1.0 / v1.1 are SIMULATED: predictions are ground truth with hand-coded OCR/Autofill bugs injected, "
+    "not output from a real OCR engine. Upload your own predictions.json in tab 2 to evaluate a real system."
+)
 
 with st.sidebar:
     st.header("Test Suite Settings")
@@ -63,11 +67,19 @@ with tab_eval:
     pred_file = col_u2.file_uploader("Custom predictions.json (optional)", type=["json"])
 
     if gt_file and pred_file:
-        active_gt = json.loads(gt_file.read().decode("utf-8"))
-        active_pred = json.loads(pred_file.read().decode("utf-8"))
+        try:
+            active_gt = validate_records(json.loads(gt_file.read().decode("utf-8")), label="ground_truth.json")
+            active_pred = validate_records(json.loads(pred_file.read().decode("utf-8")), label="predictions.json")
+        except (json.JSONDecodeError, UnicodeDecodeError, RecordSchemaError) as exc:
+            st.error(f"Invalid upload: {exc}")
+            st.stop()
         build_label = "uploaded-build"
     else:
-        build_choice = st.radio("Simulated Build", ["v1.0 (Buggy Baseline)", "v1.1 (Fixed Candidate)"], horizontal=True)
+        build_choice = st.radio(
+            "Simulated Build (injected bugs, not real OCR)",
+            ["v1.0 (Buggy Baseline)", "v1.1 (Fixed Candidate)"],
+            horizontal=True,
+        )
         active_gt = gt_dicts
         active_pred = sim_v1 if build_choice.startswith("v1.0") else sim_v11
         build_label = "v1.0" if build_choice.startswith("v1.0") else "v1.1"
